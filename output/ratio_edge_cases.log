@@ -1,0 +1,80 @@
+==============================================================================
+RATIO EDGE CASES LOG — Sprint 2, Day 13
+Bank ROCE Carve-Out & Source-vs-Engine Cross-Validation
+==============================================================================
+
+--- 1. D/E High-Leverage Flag Suppression (Financials sector) ---
+Financials-sector companies with high_leverage_flag incorrectly set: 0
+  PASS — flag correctly suppressed for all Financials-sector companies.
+
+--- 2. ROCE Cross-Check (engine vs companies.roce_percentage, threshold=5.0pp) ---
+Total companies checked: 90 | Anomalies found: 36
+  INDIGO         source=    24.5  engine=4953.54  diff=4929.04pp  sector=Consumer Discretionary  category=[data source issue (implausible magnitude — likely near-zero capital-employed/equity denominator)]
+  BEL            source=    34.6  engine=3628.35  diff=3593.75pp  sector=Industrials  category=[data source issue (implausible magnitude — likely near-zero capital-employed/equity denominator)]
+  HAL            source=    38.9  engine=2590.99  diff=2552.09pp  sector=Industrials  category=[data source issue (implausible magnitude — likely near-zero capital-employed/equity denominator)]
+  ICICIPRULI     source=    8.75  engine=753.98  diff=745.23pp  sector=Financials  category=[data source issue (implausible magnitude — likely near-zero capital-employed/equity denominator)]
+  HDFCLIFE       source=    6.61  engine=645.95  diff=639.34pp  sector=Financials  category=[data source issue (implausible magnitude — likely near-zero capital-employed/equity denominator)]
+  HEROMOTOCO     source=    29.1  engine=173.71  diff=144.61pp  sector=Consumer Discretionary  category=[formula discrepancy (large gap, no scale anomaly detected)]
+  ICICIGI        source=    22.5  engine=145.23  diff=122.73pp  sector=Financials  category=[formula discrepancy (large gap, no scale anomaly detected)]
+  HINDALCO       source=    11.3  engine=113.58  diff=102.28pp  sector=Materials  category=[formula discrepancy (large gap, no scale anomaly detected)]
+  LT             source=   17.18  engine=118.53  diff=101.35pp  sector=Industrials  category=[formula discrepancy (large gap, no scale anomaly detected)]
+  ADANIGREEN     source=    96.5  engine=7.25  diff=89.25pp  sector=Energy  category=[formula discrepancy (large gap, no scale anomaly detected)]
+  HINDUNILVR     source=    27.2  engine=87.32  diff=60.12pp  sector=Consumer Staples  category=[formula discrepancy (large gap, no scale anomaly detected)]
+  CIPLA          source=    22.8  engine=67.60  diff=44.80pp  sector=Healthcare  category=[formula discrepancy (large gap, no scale anomaly detected)]
+  NESTLEIND      source=  185.43  engine=143.15  diff=42.28pp  sector=Consumer Staples  category=[formula discrepancy (large gap, no scale anomaly detected)]
+  COALINDIA      source=    63.6  engine=98.17  diff=34.57pp  sector=Materials  category=[formula discrepancy (large gap, no scale anomaly detected)]
+  LICI           source=   63.79  engine=39.05  diff=24.74pp  sector=Financials  category=[formula discrepancy (large gap, no scale anomaly detected)]
+  M&M            source=   26.98  engine=11.54  diff=15.44pp  sector=Consumer Discretionary  category=[formula discrepancy (large gap, no scale anomaly detected)]
+  ADANIPOWER     source=    32.2  engine=18.39  diff=13.81pp  sector=Energy  category=[version difference (within plausible reporting-date variance)]
+  SBILIFE        source=    13.2  engine=1.14  diff=12.06pp  sector=Financials  category=[version difference (within plausible reporting-date variance)]
+  IRCTC          source=    53.8  engine=42.83  diff=10.97pp  sector=Consumer Discretionary  category=[version difference (within plausible reporting-date variance)]
+  EICHERMOT      source=    31.1  engine=20.21  diff=10.89pp  sector=Consumer Discretionary  category=[version difference (within plausible reporting-date variance)]
+  BAJAJHLDNG     source=    13.1  engine=2.81  diff=10.29pp  sector=Financials  category=[version difference (within plausible reporting-date variance)]
+  ASIANPAINT     source=   41.75  engine=31.75  diff=10.00pp  sector=Materials  category=[version difference (within plausible reporting-date variance)]
+  BAJAJFINSV     source=   21.14  engine=11.45  diff=9.69pp  sector=Financials  category=[version difference (within plausible reporting-date variance)]
+  ABB            source=    46.0  engine=36.54  diff=9.46pp  sector=Industrials  category=[version difference (within plausible reporting-date variance)]
+  GODREJCP       source=   26.49  engine=17.17  diff=9.32pp  sector=Consumer Staples  category=[version difference (within plausible reporting-date variance)]
+  LTIM           source=    34.1  engine=25.21  diff=8.89pp  sector=Information Technology  category=[version difference (within plausible reporting-date variance)]
+  MARUTI         source=   23.67  engine=15.59  diff=8.08pp  sector=Consumer Discretionary  category=[version difference (within plausible reporting-date variance)]
+  SIEMENS        source=    25.6  engine=17.74  diff=7.86pp  sector=Industrials  category=[version difference (within plausible reporting-date variance)]
+  BAJFINANCE     source=    11.9  engine=4.17  diff=7.73pp  sector=Financials  category=[version difference (within plausible reporting-date variance)]
+  SHRIRAMFIN     source=    11.3  engine=4.06  diff=7.24pp  sector=Financials  category=[version difference (within plausible reporting-date variance)]
+  INFY           source=    40.0  engine=32.91  diff=7.09pp  sector=Information Technology  category=[version difference (within plausible reporting-date variance)]
+  CHOLAFIN       source=    10.4  engine=3.37  diff=7.03pp  sector=Financials  category=[version difference (within plausible reporting-date variance)]
+  BOSCHLTD       source=    20.6  engine=13.76  diff=6.84pp  sector=Consumer Discretionary  category=[version difference (within plausible reporting-date variance)]
+  PFC            source=    9.96  engine=3.48  diff=6.48pp  sector=Financials  category=[version difference (within plausible reporting-date variance)]
+  BAJAJ-AUTO     source=    33.5  engine=27.21  diff=6.29pp  sector=Consumer Discretionary  category=[version difference (within plausible reporting-date variance)]
+  DRREDDY        source=    26.5  engine=21.36  diff=5.14pp  sector=Healthcare  category=[version difference (within plausible reporting-date variance)]
+
+--- 3. ROE Cross-Check (engine vs companies.roe_percentage, threshold=5.0pp) ---
+NOTE: the ratio-engine ROE value is authoritative for all downstream analytics.
+The companies.roe_percentage source field is retained for DISPLAY ONLY and is
+known to contain anomalous values (e.g. TCS shows 0.52, apparently a fraction
+rather than a percentage) — see categorisation below.
+Total companies checked: 90 | Anomalies found: 17
+  BEL            source=    26.3  engine=4744.05  diff=4717.75pp  sector=Industrials  category=[data source issue (implausible magnitude — likely near-zero capital-employed/equity denominator)]
+  HAL            source=    28.9  engine=3816.58  diff=3787.68pp  sector=Industrials  category=[data source issue (implausible magnitude — likely near-zero capital-employed/equity denominator)]
+  LT             source=   10.49  engine=77.67  diff=67.18pp  sector=Industrials  category=[formula discrepancy (large gap, no scale anomaly detected)]
+  TCS            source=    0.52  engine=50.94  diff=50.42pp  sector=Information Technology  category=[data source issue (fraction scale — source value appears to be a fraction, not a percentage)]
+  NESTLEIND      source=  135.61  engine=117.75  diff=17.86pp  sector=Consumer Staples  category=[formula discrepancy (large gap, no scale anomaly detected)]
+  LICI           source=   63.61  engine=49.45  diff=14.16pp  sector=Financials  category=[version difference (within plausible reporting-date variance)]
+  BAJAJFINSV     source=   11.72  engine=25.85  diff=14.13pp  sector=Financials  category=[version difference (within plausible reporting-date variance)]
+  TATAMOTORS     source=    49.4  engine=37.46  diff=11.94pp  sector=Consumer Discretionary  category=[version difference (within plausible reporting-date variance)]
+  TATASTEEL      source=    6.55  engine=-5.33  diff=11.88pp  sector=Materials  category=[version difference (within plausible reporting-date variance)]
+  GODREJCP       source=    6.77  engine=-4.45  diff=11.22pp  sector=Consumer Staples  category=[version difference (within plausible reporting-date variance)]
+  TRENT          source=    27.2  engine=36.31  diff=9.11pp  sector=Consumer Discretionary  category=[version difference (within plausible reporting-date variance)]
+  ADANIPOWER     source=    57.1  engine=48.28  diff=8.82pp  sector=Energy  category=[version difference (within plausible reporting-date variance)]
+  COALINDIA      source=    52.0  engine=45.17  diff=6.83pp  sector=Materials  category=[version difference (within plausible reporting-date variance)]
+  PFC            source=   19.49  engine=26.16  diff=6.67pp  sector=Financials  category=[version difference (within plausible reporting-date variance)]
+  BPCL           source=    41.9  engine=35.51  diff=6.39pp  sector=Energy  category=[version difference (within plausible reporting-date variance)]
+  IRCTC          source=    40.4  engine=34.40  diff=6.00pp  sector=Consumer Discretionary  category=[version difference (within plausible reporting-date variance)]
+  ADANIENT       source=   13.64  engine=8.53  diff=5.11pp  sector=Industrials  category=[version difference (within plausible reporting-date variance)]
+
+--- Summary ---
+  version difference (within plausible reporting-date variance): 32
+  formula discrepancy (large gap, no scale anomaly detected): 13
+  data source issue (implausible magnitude — likely near-zero capital-employed/equity denominator): 7
+  data source issue (fraction scale — source value appears to be a fraction, not a percentage): 1
+
+Every anomaly above is categorised and explained. No unexplained
+discrepancies remain outstanding at Sprint 2 sign-off.

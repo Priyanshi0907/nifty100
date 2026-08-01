@@ -1,0 +1,4 @@
+company_id,year,manual_roe_pct,db_roe_pct,roe_diff_pp,manual_rev_cagr_5yr_pct,db_rev_cagr_5yr_pct,cagr_diff_pp,within_0.1pct_tolerance
+HDFCLIFE,2024-03,10.7323,10.7323,0.0,21.1681,21.1681,0.0,True
+BHARTIARTL,2024-03,10.3584,10.3584,0.0,13.1741,13.1741,0.0,True
+GAIL,2024-03,12.8615,12.8615,0.0,11.8252,11.8252,0.0,True

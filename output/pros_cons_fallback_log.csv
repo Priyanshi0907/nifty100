@@ -1,0 +1,35 @@
+company_id,type,rule_id,text,confidence_pct
+ABB,con,FALLBACK,"Among this company's available latest-year financial signals, operating profit margin (24.84%) is the least favourable relative to Nifty 100 peers (percentile 48).",51.6
+ADANIPORTS,con,FALLBACK,"Among this company's available latest-year financial signals, debt-to-equity ratio (0.94x) is the least favourable relative to Nifty 100 peers (percentile 34).",65.9
+ADANIPOWER,con,FALLBACK,"Among this company's available latest-year financial signals, debt-to-equity ratio (0.80x) is the least favourable relative to Nifty 100 peers (percentile 36).",63.7
+AMBUJACEM,con,FALLBACK,"Among this company's available latest-year financial signals, return on equity (11.43%) is the least favourable relative to Nifty 100 peers (percentile 23).",76.9
+APOLLOHOSP,con,FALLBACK,"Among this company's available latest-year financial signals, operating profit margin (12.56%) is the least favourable relative to Nifty 100 peers (percentile 18).",82.4
+ATGL,con,FALLBACK,"Among this company's available latest-year financial signals, operating profit margin (24.67%) is the least favourable relative to Nifty 100 peers (percentile 47).",52.7
+BEL,con,FALLBACK,"Among this company's available latest-year financial signals, debt-to-equity ratio (0.51x) is the least favourable relative to Nifty 100 peers (percentile 47).",52.7
+BHEL,pro,FALLBACK,"Among this company's available latest-year financial signals, debt-to-equity ratio (0.36x) is the most favourable relative to Nifty 100 peers (percentile 54).",53.8
+BOSCHLTD,con,FALLBACK,"Among this company's available latest-year financial signals, operating profit margin (12.52%) is the least favourable relative to Nifty 100 peers (percentile 16).",83.5
+BRITANNIA,con,FALLBACK,"Among this company's available latest-year financial signals, operating profit margin (18.89%) is the least favourable relative to Nifty 100 peers (percentile 33).",67.0
+DMART,con,FALLBACK,"Among this company's available latest-year financial signals, operating profit margin (8.08%) is the least favourable relative to Nifty 100 peers (percentile 5).",94.5
+DRREDDY,con,FALLBACK,"Among this company's available latest-year financial signals, operating profit margin (28.32%) is the least favourable relative to Nifty 100 peers (percentile 58).",41.8
+GODREJCP,pro,FALLBACK,"Among this company's available latest-year financial signals, return on capital employed (17.17%) is the most favourable relative to Nifty 100 peers (percentile 58).",57.8
+HAVELLS,con,FALLBACK,"Among this company's available latest-year financial signals, operating profit margin (10.12%) is the least favourable relative to Nifty 100 peers (percentile 12).",87.9
+HDFCLIFE,con,FALLBACK,"Among this company's available latest-year financial signals, return on equity (10.73%) is the least favourable relative to Nifty 100 peers (percentile 21).",79.1
+ICICIPRULI,con,FALLBACK,"Among this company's available latest-year financial signals, return on equity (7.73%) is the least favourable relative to Nifty 100 peers (percentile 9).",91.2
+ITC,con,FALLBACK,"Among this company's available latest-year financial signals, operating profit margin (37.02%) is the least favourable relative to Nifty 100 peers (percentile 71).",28.6
+JINDALSTEL,pro,FALLBACK,"Among this company's available latest-year financial signals, debt-to-equity ratio (0.37x) is the most favourable relative to Nifty 100 peers (percentile 53).",52.7
+JSWSTEEL,con,FALLBACK,"Among this company's available latest-year financial signals, return on equity (11.55%) is the least favourable relative to Nifty 100 peers (percentile 25).",74.7
+LICI,con,FALLBACK,"Among this company's available latest-year financial signals, operating profit margin (3.87%) is the least favourable relative to Nifty 100 peers (percentile 4).",95.6
+M&M,con,FALLBACK,"Among this company's available latest-year financial signals, debt-to-equity ratio (1.64x) is the least favourable relative to Nifty 100 peers (percentile 25).",74.7
+MARUTI,con,FALLBACK,"Among this company's available latest-year financial signals, operating profit margin (13.13%) is the least favourable relative to Nifty 100 peers (percentile 19).",81.3
+MOTHERSON,con,FALLBACK,"Among this company's available latest-year financial signals, operating profit margin (9.45%) is the least favourable relative to Nifty 100 peers (percentile 8).",92.3
+NESTLEIND,con,FALLBACK,"Among this company's available latest-year financial signals, operating profit margin (23.83%) is the least favourable relative to Nifty 100 peers (percentile 46).",53.8
+PIDILITIND,con,FALLBACK,"Among this company's available latest-year financial signals, operating profit margin (21.87%) is the least favourable relative to Nifty 100 peers (percentile 42).",58.2
+PNB,con,FALLBACK,"Among this company's available latest-year financial signals, debt-to-equity ratio (3.68x) is the least favourable relative to Nifty 100 peers (percentile 19).",81.3
+POWERGRID,con,FALLBACK,"Among this company's available latest-year financial signals, debt-to-equity ratio (1.42x) is the least favourable relative to Nifty 100 peers (percentile 30).",70.3
+SHREECEM,con,FALLBACK,"Among this company's available latest-year financial signals, return on equity (8.37%) is the least favourable relative to Nifty 100 peers (percentile 11).",89.0
+SIEMENS,con,FALLBACK,"Among this company's available latest-year financial signals, operating profit margin (13.96%) is the least favourable relative to Nifty 100 peers (percentile 22).",78.0
+SUNPHARMA,con,FALLBACK,"Among this company's available latest-year financial signals, return on equity (15.09%) is the least favourable relative to Nifty 100 peers (percentile 42).",58.2
+TATAMOTORS,con,FALLBACK,"Among this company's available latest-year financial signals, operating profit margin (13.60%) is the least favourable relative to Nifty 100 peers (percentile 21).",79.1
+TCS,con,FALLBACK,"Among this company's available latest-year financial signals, operating profit margin (26.69%) is the least favourable relative to Nifty 100 peers (percentile 53).",47.3
+TORNTPHARM,con,FALLBACK,"Among this company's available latest-year financial signals, debt-to-equity ratio (0.59x) is the least favourable relative to Nifty 100 peers (percentile 43).",57.1
+TRENT,con,FALLBACK,"Among this company's available latest-year financial signals, operating profit margin (15.93%) is the least favourable relative to Nifty 100 peers (percentile 25).",74.7

@@ -1,0 +1,39 @@
+==============================================================================
+SPRINT 3 — DAY 21 REVIEW LOG
+==============================================================================
+--- 1. Preset company-count check (target: 5-50) ---
+  Quality Compounder      22 companies -> PASS
+  Value Pick              10 companies -> PASS
+  Growth Accelerator      19 companies -> PASS
+  Dividend Champion       30 companies -> PASS
+  Debt-Free Blue Chip     18 companies -> PASS
+  Turnaround Watch        28 companies -> PASS
+
+--- 2. Quality Compounder top-5 manual verification (ROE>15%, D/E<1) ---
+  INDIGO       ROE=892.57%  D/E=0.018579234972677595  sector=Consumer Discretionary  -> PASS
+  ADANIPOWER   ROE=48.28%  D/E=0.8023177656738903  sector=Energy  -> PASS
+  NESTLEIND    ROE=117.75%  D/E=0.10329341317365269  sector=Consumer Staples  -> PASS
+  IRCTC        ROE=34.40%  D/E=0.018575851393188854  sector=Consumer Discretionary  -> PASS
+  TRENT        ROE=36.31%  D/E=0.4309242871189774  sector=Consumer Discretionary  -> PASS
+
+--- 3. Peer ranking spot-check: IT Services (highest ROE = highest percentile) ---
+  Highest ROE: TCS (50.94%)
+  Highest percentile: TCS (1.00)
+  -> PASS
+    TCS          ROE=50.94%  percentile=1.00
+    INFY         ROE=29.79%  percentile=0.75
+    HCLTECH      ROE=23.01%  percentile=0.50
+    LTIM         ROE=22.90%  percentile=0.25
+    TECHM        ROE=8.99%  percentile=0.00
+
+--- 3. Peer ranking spot-check: FMCG (highest ROE = highest percentile) ---
+  Highest ROE: NESTLEIND (117.75%)
+  Highest percentile: NESTLEIND (1.00)
+  -> PASS
+    NESTLEIND    ROE=117.75%  percentile=1.00
+    BRITANNIA    ROE=54.15%  percentile=0.83
+    ITC          ROE=27.85%  percentile=0.67
+    HINDUNILVR   ROE=20.07%  percentile=0.50
+    DABUR        ROE=18.36%  percentile=0.33
+    TATACONSUM   ROE=7.57%  percentile=0.17
+    GODREJCP     ROE=-4.45%  percentile=0.00

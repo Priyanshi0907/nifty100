@@ -1,0 +1,16 @@
+company_id,metric_type,period_years,parsed_value_pct,computed_value_pct,diff_pp,basis,divergence_flag
+HDFCBANK,compounded_sales_growth,10,21.0,20.888,0.112,financial_ratios.revenue_cagr_10yr (latest year),False
+HDFCBANK,compounded_profit_growth,10,22.0,22.2639,0.2639,financial_ratios.pat_cagr_10yr (latest year),False
+HDFCBANK,compounded_sales_growth,5,22.0,21.951,0.049,financial_ratios.revenue_cagr_5yr (latest year),False
+HDFCBANK,compounded_profit_growth,5,23.0,23.8651,0.8651,financial_ratios.pat_cagr_5yr (latest year),False
+HDFCBANK,compounded_sales_growth,3,30.0,30.187,0.187,financial_ratios.revenue_cagr_3yr (latest year),False
+HDFCBANK,compounded_profit_growth,3,26.0,27.1236,1.1236,financial_ratios.pat_cagr_3yr (latest year),False
+HDFCBANK,stock_price_cagr,3,8.0,1.9833,6.0167,stock_prices trailing 3yr CAGR (computed),True
+HDFCBANK,stock_price_cagr,1,13.0,2.6665,10.3335,stock_prices trailing 1yr CAGR (computed),True
+HDFCBANK,roe,1,17.0,14.3397,2.6603,financial_ratios.return_on_equity_pct (latest year),False
+INFY,stock_price_cagr,3,4.0,22.5719,18.5719,stock_prices trailing 3yr CAGR (computed),True
+INFY,stock_price_cagr,1,27.0,32.8629,5.8629,stock_prices trailing 1yr CAGR (computed),True
+SBILIFE,stock_price_cagr,3,7.0,18.8738,11.8738,stock_prices trailing 3yr CAGR (computed),True
+SBILIFE,stock_price_cagr,1,-2.0,36.7881,38.7881,stock_prices trailing 1yr CAGR (computed),True
+TCS,stock_price_cagr,3,8.0,0.1897,7.8103,stock_prices trailing 3yr CAGR (computed),True
+TCS,stock_price_cagr,1,16.0,1.4214,14.5786,stock_prices trailing 1yr CAGR (computed),True
