@@ -65,6 +65,7 @@ if plot_data.empty:
     st.info("No plottable data for this selection (missing sales / ROE / market cap).")
 else:
     st.plotly_chart(charts.sector_bubble_chart(plot_data), use_container_width=True)
+    st.caption("📊 Bubble size (Market Cap) is derived from `market_cap.xlsx`, a SIMULATED dataset.")
 
 st.divider()
 

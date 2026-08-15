@@ -32,6 +32,7 @@ CONFIG_PATH = PROJECT_ROOT / "config" / "screener_config.yaml"
 
 
 def load_config() -> dict:
+    """Load config."""
     return yaml.safe_load(CONFIG_PATH.read_text())
 
 
@@ -92,6 +93,7 @@ def _de_declining_yoy(conn: sqlite3.Connection, company_ids) -> pd.Series:
 
 
 def apply_preset(df: pd.DataFrame, config: dict, preset_key: str, conn: sqlite3.Connection) -> pd.DataFrame:
+    """Apply preset."""
     preset = config["presets"][preset_key]
     filters = config["filters"]
 

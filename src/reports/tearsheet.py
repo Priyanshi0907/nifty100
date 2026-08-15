@@ -101,6 +101,7 @@ def clean_company_name(raw_name: str) -> str:
 
 
 def load_company_bundle(conn: sqlite3.Connection, company_id: str) -> Optional[dict]:
+    """Load company bundle."""
     pl = pd.read_sql("SELECT * FROM profitandloss WHERE company_id=? ORDER BY year", conn, params=(company_id,))
     if len(pl) < MIN_YEARS_REQUIRED:
         return None
@@ -132,6 +133,7 @@ def load_company_bundle(conn: sqlite3.Connection, company_id: str) -> Optional[d
 
 
 def load_pros_cons(company_id: str) -> tuple[list, list]:
+    """Load pros cons."""
     path = OUTPUT_DIR / "pros_cons_generated.csv"
     if not path.exists():
         return [], []
@@ -143,6 +145,7 @@ def load_pros_cons(company_id: str) -> tuple[list, list]:
 
 
 def load_capital_allocation_label(company_id: str) -> str:
+    """Load capital allocation label."""
     path = OUTPUT_DIR / "cashflow_intelligence.xlsx"
     if not path.exists():
         return "N/A"
@@ -166,6 +169,7 @@ def _fig_to_png_bytes(fig, dpi=150) -> bytes:
 
 
 def chart_revenue_netprofit(pl: pd.DataFrame) -> bytes:
+    """Chart revenue netprofit."""
     tail = pl.tail(10)
     fig, axes = plt.subplots(1, 2, figsize=(6.4, 2.3))
     axes[0].bar(tail["year"], tail["sales"], color="#2F6FED")
@@ -183,6 +187,7 @@ def chart_revenue_netprofit(pl: pd.DataFrame) -> bytes:
 
 
 def chart_roe_roce_dual_axis(ratios: pd.DataFrame) -> bytes:
+    """Chart roe roce dual axis."""
     tail = ratios.tail(10)
     fig, ax1 = plt.subplots(figsize=(6.4, 2.3))
     ax2 = ax1.twinx()
@@ -206,6 +211,7 @@ def chart_roe_roce_dual_axis(ratios: pd.DataFrame) -> bytes:
 
 
 def chart_balance_sheet_composition(bs: pd.DataFrame) -> bytes:
+    """Chart balance sheet composition."""
     tail = bs.tail(10)
     fig, ax = plt.subplots(figsize=(6.4, 2.6))
     ax.bar(tail["year"], tail["equity_capital"] + tail["reserves"], label="Equity", color="#2F6FED")
@@ -222,6 +228,7 @@ def chart_balance_sheet_composition(bs: pd.DataFrame) -> bytes:
 
 
 def chart_cashflow_waterfall(cf_latest: pd.Series) -> bytes:
+    """Chart cashflow waterfall."""
     cfo = cf_latest.get("operating_activity") or 0
     cfi = cf_latest.get("investing_activity") or 0
     cff = cf_latest.get("financing_activity") or 0
@@ -247,10 +254,12 @@ def chart_cashflow_waterfall(cf_latest: pd.Series) -> bytes:
 # ---------------------------------------------------------------------
 
 def compute_kpi_tiles(bundle: dict) -> list[tuple[str, str]]:
+    """Compute kpi tiles."""
     ratios = bundle["ratios"]
     latest = ratios.iloc[-1] if len(ratios) else None
 
     def fmt(val, suffix="%", nd=1):
+        """Fmt."""
         if val is None or pd.isna(val):
             return "N/A"
         return f"{val:.{nd}f}{suffix}"
@@ -308,6 +317,7 @@ def _draw_image_bytes(c: pdfcanvas.Canvas, png_bytes: bytes, x: float, y: float,
 
 
 def build_page1(c: pdfcanvas.Canvas, bundle: dict):
+    """Build page1."""
     _draw_header(c, bundle, "Page 1 of 2")
     tiles = compute_kpi_tiles(bundle)
     y_after_tiles = _draw_kpi_tiles(c, tiles, PAGE_H - 30 * mm)
@@ -346,6 +356,7 @@ def _bullets_table(items: list[str], style: ParagraphStyle, bullet_char: str) ->
 
 
 def build_page2(c: pdfcanvas.Canvas, bundle: dict):
+    """Build page2."""
     _draw_header(c, bundle, "Page 2 of 2")
 
     chart_h = 58 * mm
@@ -398,6 +409,7 @@ def build_page2(c: pdfcanvas.Canvas, bundle: dict):
 
 
 def generate_tearsheet(conn: sqlite3.Connection, company_id: str) -> Optional[Path]:
+    """Generate tearsheet."""
     bundle = load_company_bundle(conn, company_id)
     if bundle is None:
         return None
@@ -411,6 +423,7 @@ def generate_tearsheet(conn: sqlite3.Connection, company_id: str) -> Optional[Pa
 
 
 def main():
+    """Main."""
     conn = sqlite3.connect(DB_PATH)
     try:
         args = sys.argv[1:]

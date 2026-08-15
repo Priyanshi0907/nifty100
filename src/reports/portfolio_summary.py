@@ -78,6 +78,7 @@ KPI_DEFS = [
 
 
 def load_all_companies_latest_two(conn: sqlite3.Connection) -> pd.DataFrame:
+    """Load all companies latest two."""
     ratios = pd.read_sql("SELECT * FROM financial_ratios", conn)
     complete = ratios.dropna(subset=["net_profit_margin_pct"]).sort_values("year")
     return complete.groupby("company_id", as_index=False).tail(2)
@@ -101,6 +102,7 @@ def trend_arrow(latest_val, prior_val, higher_is_better: bool):
 
 
 def build_kpi_rows(latest: pd.Series, prior: pd.Series) -> list[dict]:
+    """Build kpi rows."""
     rows = []
     for col, label, higher_is_better in KPI_DEFS:
         latest_val = latest.get(col) if latest is not None else None
@@ -116,6 +118,7 @@ def build_kpi_rows(latest: pd.Series, prior: pd.Series) -> list[dict]:
 
 
 def build_portfolio_pdf(conn: sqlite3.Connection) -> Path:
+    """Build portfolio pdf."""
     companies = pd.read_sql("SELECT id AS company_id, company_name FROM companies ORDER BY id", conn)
     sectors = pd.read_sql("SELECT company_id, broad_sector FROM sectors", conn).set_index("company_id")["broad_sector"]
     latest_two = load_all_companies_latest_two(conn)
@@ -185,6 +188,7 @@ def build_portfolio_pdf(conn: sqlite3.Connection) -> Path:
 
 
 def main():
+    """Main."""
     conn = sqlite3.connect(DB_PATH)
     try:
         path = build_portfolio_pdf(conn)

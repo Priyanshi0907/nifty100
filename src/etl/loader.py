@@ -330,6 +330,7 @@ def write_to_sqlite(tables: Dict[str, pd.DataFrame]) -> None:
 
 
 def write_audit_csv(audit_rows: List[dict]) -> Path:
+    """Write audit csv."""
     path = OUTPUT_DIR / "load_audit.csv"
     audit_df = pd.DataFrame(audit_rows)
     audit_df = audit_df[
@@ -341,6 +342,7 @@ def write_audit_csv(audit_rows: List[dict]) -> Path:
 
 
 def write_parse_failures_csv(reject_rows: List[dict]) -> Path:
+    """Write parse failures csv."""
     path = OUTPUT_DIR / "parse_failures.csv"
     if reject_rows:
         rej_df = pd.DataFrame(reject_rows)[["table", "field", "raw_value", "reason"]]
@@ -352,6 +354,7 @@ def write_parse_failures_csv(reject_rows: List[dict]) -> Path:
 
 
 def main():
+    """Main."""
     logger.info("=== Nifty 100 ETL — Full Load Starting ===")
     logger.info("Design note: loading all 12 source files as 12 traceable staging "
                 "tables (see loader.py module docstring for rationale).")

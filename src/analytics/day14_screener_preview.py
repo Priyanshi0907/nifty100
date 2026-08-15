@@ -39,6 +39,7 @@ KNOWN_DISTORTED_TICKERS = {"BEL", "HAL", "INDIGO", "ICICIPRULI", "HDFCLIFE"}
 
 
 def main():
+    """Main."""
     conn = sqlite3.connect(DB_PATH)
     try:
         fr = pd.read_sql("SELECT company_id, year, return_on_equity_pct, debt_to_equity FROM financial_ratios", conn)

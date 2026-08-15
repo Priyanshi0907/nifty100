@@ -122,6 +122,7 @@ def _passes(value, direction, threshold, is_financials, skip_financials_cols=("d
 
 
 def write_preset_sheet(wb: Workbook, preset_key: str, display_name: str, df: pd.DataFrame):
+    """Write preset sheet."""
     ws = wb.create_sheet(title=display_name[:31])  # Excel sheet name limit
 
     display_cols = ALL_COLUMNS.copy()
@@ -159,6 +160,7 @@ def write_preset_sheet(wb: Workbook, preset_key: str, display_name: str, df: pd.
 
 
 def main():
+    """Main."""
     config = load_config()
     results = run_all_presets()
 

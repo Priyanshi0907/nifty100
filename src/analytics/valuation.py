@@ -46,6 +46,7 @@ DISCOUNT_MULTIPLIER = 0.7
 
 
 def load_inputs(conn: sqlite3.Connection):
+    """Load inputs."""
     companies = pd.read_sql("SELECT id, company_name FROM companies", conn)
     sectors = pd.read_sql("SELECT company_id, broad_sector FROM sectors", conn)
     market_cap = pd.read_sql("SELECT * FROM market_cap", conn)
@@ -56,6 +57,7 @@ def load_inputs(conn: sqlite3.Connection):
 
 
 def compute_valuation(conn: sqlite3.Connection) -> pd.DataFrame:
+    """Compute valuation."""
     companies, sectors, market_cap, fr = load_inputs(conn)
 
     latest_year = market_cap["year"].max()
@@ -130,6 +132,7 @@ def compute_valuation(conn: sqlite3.Connection) -> pd.DataFrame:
 
 
 def write_outputs(df: pd.DataFrame):
+    """Write outputs."""
     summary_path = OUTPUT_DIR / "valuation_summary.xlsx"
     df.to_excel(summary_path, index=False, sheet_name="Valuation Summary")
     logger.info("Wrote %s (%d rows)", summary_path, len(df))
@@ -141,6 +144,7 @@ def write_outputs(df: pd.DataFrame):
 
 
 def main():
+    """Main."""
     conn = sqlite3.connect(DB_PATH)
     try:
         df = compute_valuation(conn)

@@ -84,6 +84,7 @@ def load_latest_ratios(conn: sqlite3.Connection) -> pd.DataFrame:
 
 
 def build_sector_frame(conn: sqlite3.Connection) -> pd.DataFrame:
+    """Build sector frame."""
     companies = pd.read_sql("SELECT id AS company_id, company_name FROM companies", conn)
     sectors = pd.read_sql("SELECT company_id, broad_sector, sub_sector FROM sectors", conn)
     latest_ratios = load_latest_ratios(conn)
@@ -101,6 +102,7 @@ def _fmt(val, suffix="", nd=1):
 
 
 def sector_summary_tiles(sector_df: pd.DataFrame) -> list[tuple[str, str]]:
+    """Sector summary tiles."""
     tiles = []
     for col, label in METRIC_COLS:
         median = sector_df[col].median(skipna=True)
@@ -110,6 +112,7 @@ def sector_summary_tiles(sector_df: pd.DataFrame) -> list[tuple[str, str]]:
 
 
 def build_company_table(sector_df: pd.DataFrame) -> Table:
+    """Build company table."""
     styles = ParagraphStyle("cell", fontName="Helvetica", fontSize=7.5, leading=9)
     header_style = ParagraphStyle("header", fontName="Helvetica-Bold", fontSize=8, leading=10, textColor=WHITE)
 
@@ -145,6 +148,7 @@ def build_company_table(sector_df: pd.DataFrame) -> Table:
 
 
 def generate_sector_report(conn: sqlite3.Connection, broad_sector: str, sector_df: pd.DataFrame) -> Path:
+    """Generate sector report."""
     safe_name = broad_sector.replace(" ", "_").replace("&", "and")
     out_path = SECTOR_DIR / f"{safe_name}_report.pdf"
 
@@ -188,6 +192,7 @@ def generate_sector_report(conn: sqlite3.Connection, broad_sector: str, sector_d
 
 
 def main():
+    """Main."""
     conn = sqlite3.connect(DB_PATH)
     try:
         df = build_sector_frame(conn)

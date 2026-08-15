@@ -66,6 +66,7 @@ def _winsorized_scale(series: pd.Series, p_low=10, p_high=90) -> pd.Series:
 
 
 def build_radar_metrics(conn: sqlite3.Connection) -> pd.DataFrame:
+    """Build radar metrics."""
     fr = pd.read_sql("SELECT * FROM financial_ratios", conn)
     fr_latest = (
         fr.dropna(subset=["net_profit_margin_pct"])
@@ -119,6 +120,7 @@ def _plot_radar(company_id: str, company_name: str, company_values: list, ref_va
 
 
 def main():
+    """Main."""
     conn = sqlite3.connect(DB_PATH)
     try:
         companies = pd.read_sql("SELECT id, company_name FROM companies", conn)

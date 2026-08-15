@@ -53,6 +53,7 @@ st.caption(
     "⚠️ Note: Average ROE is sensitive to 3 known data-quality outliers (BEL, HAL, INDIGO) "
     "with near-zero balance-sheet denominator ratios. Median figures are non-skewed."
 )
+st.caption("📊 Median P/E is derived from `market_cap.xlsx`, a SIMULATED dataset (see .env `SIMULATED_DATA_FLAG`).")
 
 st.divider()
 

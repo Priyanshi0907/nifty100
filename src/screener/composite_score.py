@@ -107,6 +107,7 @@ def compute_screener_composite_score(snapshot: pd.DataFrame, conn: sqlite3.Conne
     df["_fcf_positive_flag"] = (df["free_cash_flow_cr"] > 0).astype(float)
 
     def scale(colname: str) -> pd.Series:
+        """Scale."""
         if sector_relative:
             return df.groupby("broad_sector")[colname].transform(lambda s: _winsorized_scale(s))
         return _winsorized_scale(df[colname])

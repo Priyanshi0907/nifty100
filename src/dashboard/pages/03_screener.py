@@ -87,6 +87,9 @@ for i, (preset_key, label) in enumerate(PRESET_LABELS.items()):
             st.session_state[f"slider_{key}"] = float(preset_val)
 
 st.sidebar.markdown("### Metric Threshold Sliders")
+st.sidebar.caption(
+    "📊 P/E, P/B, and Dividend Yield sliders use `market_cap.xlsx`, a SIMULATED dataset."
+)
 slider_values = {}
 slider_defaults = {}
 for key, meta in SLIDER_METRICS.items():

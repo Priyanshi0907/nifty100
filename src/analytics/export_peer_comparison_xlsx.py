@@ -52,6 +52,7 @@ def _percentile_fill(pct):
 
 
 def build_sheet_data(conn, group_name: str):
+    """Build sheet data."""
     pg = pd.read_sql(
         "SELECT company_id, is_benchmark FROM peer_groups WHERE peer_group_name = ?",
         conn, params=(group_name,),
@@ -76,6 +77,7 @@ def build_sheet_data(conn, group_name: str):
 
 
 def write_group_sheet(wb: Workbook, group_name: str, df: pd.DataFrame, benchmark_id: str):
+    """Write group sheet."""
     ws = wb.create_sheet(title=group_name[:31])
 
     value_cols = METRIC_NAMES
@@ -127,6 +129,7 @@ def write_group_sheet(wb: Workbook, group_name: str, df: pd.DataFrame, benchmark
 
 
 def main():
+    """Main."""
     conn = sqlite3.connect(DB_PATH)
     try:
         groups = pd.read_sql("SELECT DISTINCT peer_group_name FROM peer_groups ORDER BY peer_group_name", conn)[

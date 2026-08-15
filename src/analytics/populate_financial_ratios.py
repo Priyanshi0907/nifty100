@@ -120,6 +120,7 @@ CREATE TABLE financial_ratios (
 
 
 def load_source_tables(conn: sqlite3.Connection):
+    """Load source tables."""
     companies = pd.read_sql("SELECT * FROM companies", conn)
     sectors = pd.read_sql("SELECT company_id, broad_sector FROM sectors", conn)
     pl = pd.read_sql("SELECT * FROM profitandloss", conn)
@@ -150,6 +151,7 @@ def _nz(x):
 
 
 def compute_row_level_ratios(universe: pd.DataFrame, companies: pd.DataFrame) -> pd.DataFrame:
+    """Compute row level ratios."""
     fin_sector_ids = set(companies.loc[companies["broad_sector"] == "Financials", "id"])
 
     records = []
@@ -274,6 +276,7 @@ def compute_cfo_quality(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def compute_capital_allocation(df: pd.DataFrame) -> pd.DataFrame:
+    """Compute capital allocation."""
     signs = df.apply(
         lambda r: classify_capital_allocation(r["cfo"], r["cfi"], r["cff"], r["dividend_payout_ratio_pct"]),
         axis=1,
@@ -355,6 +358,7 @@ def compute_composite_quality_score(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def write_capital_allocation_csv(df: pd.DataFrame) -> Path:
+    """Write capital allocation csv."""
     path = OUTPUT_DIR / "capital_allocation.csv"
     out = df[["company_id", "year", "cfo_sign", "cfi_sign", "cff_sign", "capital_allocation_pattern"]].rename(
         columns={"capital_allocation_pattern": "pattern_label"}
@@ -366,6 +370,7 @@ def write_capital_allocation_csv(df: pd.DataFrame) -> Path:
 
 def write_to_sqlite(conn: sqlite3.Connection, df: pd.DataFrame):
     # Rename Sprint 1's supplementary staging table (preserve for Day 13 cross-check)
+    """Write to sqlite."""
     existing = conn.execute(
         "SELECT name FROM sqlite_master WHERE type='table' AND name='financial_ratios_raw'"
     ).fetchone()
@@ -401,6 +406,7 @@ def write_to_sqlite(conn: sqlite3.Connection, df: pd.DataFrame):
 
 
 def main():
+    """Main."""
     logger.info("=== Ratio Engine — Sprint 2 Day 12: populating financial_ratios ===")
     conn = sqlite3.connect(DB_PATH)
     conn.execute("PRAGMA foreign_keys = OFF")

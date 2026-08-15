@@ -35,6 +35,7 @@ RANDOM_SEED = 7  # fixed for reproducibility across reruns
 
 
 def pick_companies(conn: sqlite3.Connection, n: int = 3) -> list[str]:
+    """Pick companies."""
     candidates = pd.read_sql(
         "SELECT DISTINCT company_id FROM financial_ratios "
         "WHERE revenue_cagr_5yr IS NOT NULL AND return_on_equity_pct IS NOT NULL",
@@ -46,6 +47,7 @@ def pick_companies(conn: sqlite3.Connection, n: int = 3) -> list[str]:
 
 
 def spot_check_company(conn: sqlite3.Connection, company_id: str) -> dict:
+    """Spot check company."""
     row = pd.read_sql(
         f"SELECT * FROM financial_ratios WHERE company_id='{company_id}' "
         f"AND revenue_cagr_5yr IS NOT NULL AND return_on_equity_pct IS NOT NULL "
@@ -86,6 +88,7 @@ def spot_check_company(conn: sqlite3.Connection, company_id: str) -> dict:
 
 
 def main():
+    """Main."""
     conn = sqlite3.connect(DB_PATH)
     try:
         picks = pick_companies(conn)

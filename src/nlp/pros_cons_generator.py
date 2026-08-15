@@ -112,10 +112,12 @@ class CompanyData:
 
     @property
     def latest(self) -> Optional[pd.Series]:
+        """Latest."""
         return self.ratios.iloc[-1] if len(self.ratios) else None
 
     @property
     def latest_pl(self) -> Optional[pd.Series]:
+        """Latest pl."""
         return self.pl.iloc[-1] if len(self.pl) else None
 
 
@@ -124,6 +126,7 @@ class CompanyData:
 # ---------------------------------------------------------------------
 
 def pro_1_roe_sustained(d: CompanyData):
+    """Roe sustained."""
     vals = _last_n(d.ratios["return_on_equity_pct"], 3)
     if not vals or not all(v > 20 for v in vals):
         return None
@@ -134,6 +137,7 @@ def pro_1_roe_sustained(d: CompanyData):
 
 
 def pro_2_fcf_positive_5yr(d: CompanyData):
+    """Fcf positive 5yr."""
     vals = _last_n(d.ratios["free_cash_flow_cr"], 5)
     if not vals or not all(v > 0 for v in vals):
         return None
@@ -144,6 +148,7 @@ def pro_2_fcf_positive_5yr(d: CompanyData):
 
 
 def pro_3_debt_free(d: CompanyData):
+    """Debt free."""
     latest = d.latest
     if latest is None or pd.isna(latest.get("debt_to_equity")) or latest["debt_to_equity"] != 0:
         return None
@@ -153,6 +158,7 @@ def pro_3_debt_free(d: CompanyData):
 
 
 def pro_4_revenue_cagr(d: CompanyData):
+    """Revenue cagr."""
     latest = d.latest
     if latest is None or pd.isna(latest.get("revenue_cagr_5yr")) or latest["revenue_cagr_5yr"] <= 15:
         return None
@@ -163,6 +169,7 @@ def pro_4_revenue_cagr(d: CompanyData):
 
 
 def pro_5_opm(d: CompanyData):
+    """Opm."""
     latest = d.latest
     if latest is None or pd.isna(latest.get("operating_profit_margin_pct")) or latest["operating_profit_margin_pct"] <= 25:
         return None
@@ -173,6 +180,7 @@ def pro_5_opm(d: CompanyData):
 
 
 def pro_6_pat_cagr(d: CompanyData):
+    """Pat cagr."""
     latest = d.latest
     if latest is None or pd.isna(latest.get("pat_cagr_5yr")) or latest["pat_cagr_5yr"] <= 20:
         return None
@@ -183,6 +191,7 @@ def pro_6_pat_cagr(d: CompanyData):
 
 
 def pro_7_icr(d: CompanyData):
+    """Icr."""
     latest = d.latest
     if latest is None:
         return None
@@ -198,6 +207,7 @@ def pro_7_icr(d: CompanyData):
 
 
 def pro_8_dividend_yield(d: CompanyData):
+    """Dividend yield."""
     latest = d.latest
     dy = d.dividend_yield_pct
     if latest is None or dy is None or pd.isna(dy) or dy <= 2:
@@ -212,6 +222,7 @@ def pro_8_dividend_yield(d: CompanyData):
 
 
 def pro_9_eps_cagr(d: CompanyData):
+    """Eps cagr."""
     latest = d.latest
     if latest is None or pd.isna(latest.get("eps_cagr_5yr")) or latest["eps_cagr_5yr"] <= 15:
         return None
@@ -222,6 +233,7 @@ def pro_9_eps_cagr(d: CompanyData):
 
 
 def pro_10_roe_improving(d: CompanyData):
+    """Roe improving."""
     vals = _last_n(d.ratios["return_on_equity_pct"], 3)
     if not vals or not _strictly_increasing(vals):
         return None
@@ -254,6 +266,7 @@ def pro_11_operating_leverage(d: CompanyData):
 
 
 def pro_12_assets_growing_debt_falling(d: CompanyData):
+    """Assets growing debt falling."""
     vals_assets = _last_n(d.bs["total_assets"], 2)
     vals_debt = _last_n(d.bs["borrowings"], 2)
     if not vals_assets or not vals_debt:
@@ -278,6 +291,7 @@ PRO_RULES: List[Callable] = [
 # ---------------------------------------------------------------------
 
 def con_1_high_de(d: CompanyData):
+    """High de."""
     latest = d.latest
     if latest is None or d.sector == "Financials":
         return None
@@ -291,6 +305,7 @@ def con_1_high_de(d: CompanyData):
 
 
 def con_2_fcf_negative_3yr(d: CompanyData):
+    """Fcf negative 3yr."""
     vals = _last_n(d.ratios["free_cash_flow_cr"], 3)
     if not vals or not all(v < 0 for v in vals):
         return None
@@ -301,6 +316,7 @@ def con_2_fcf_negative_3yr(d: CompanyData):
 
 
 def con_3_opm_declining_3yr(d: CompanyData):
+    """Opm declining 3yr."""
     vals = _last_n(d.ratios["operating_profit_margin_pct"], 3)
     if not vals or not _strictly_decreasing(vals):
         return None
@@ -311,6 +327,7 @@ def con_3_opm_declining_3yr(d: CompanyData):
 
 
 def con_4_net_loss(d: CompanyData):
+    """Net loss."""
     latest_pl = d.latest_pl
     if latest_pl is None or pd.isna(latest_pl.get("net_profit")) or latest_pl["net_profit"] >= 0:
         return None
@@ -319,6 +336,7 @@ def con_4_net_loss(d: CompanyData):
 
 
 def con_5_revenue_declining_2yr(d: CompanyData):
+    """Revenue declining 2yr."""
     vals = _last_n(d.pl["sales"], 2)
     if not vals or not _strictly_decreasing(vals):
         return None
@@ -329,6 +347,7 @@ def con_5_revenue_declining_2yr(d: CompanyData):
 
 
 def con_6_icr_risk(d: CompanyData):
+    """Icr risk."""
     latest = d.latest
     if latest is None or not latest.get("icr_risk_flag"):
         return None
@@ -342,6 +361,7 @@ def con_6_icr_risk(d: CompanyData):
 
 
 def con_7_dividend_payout(d: CompanyData):
+    """Dividend payout."""
     latest = d.latest
     payout = latest.get("dividend_payout_ratio_pct") if latest is not None else None
     if payout is None or pd.isna(payout) or payout <= 100:
@@ -354,6 +374,7 @@ def con_7_dividend_payout(d: CompanyData):
 
 
 def con_8_de_rising_3yr(d: CompanyData):
+    """De rising 3yr."""
     vals = _last_n(d.ratios["debt_to_equity"], 3)
     if not vals or not _strictly_increasing(vals) or vals[-1] <= 0:
         return None
@@ -364,6 +385,7 @@ def con_8_de_rising_3yr(d: CompanyData):
 
 
 def con_9_eps_declining_3yr(d: CompanyData):
+    """Eps declining 3yr."""
     vals = _last_n(d.ratios["earnings_per_share"], 3)
     if not vals or not _strictly_decreasing(vals):
         return None
@@ -374,6 +396,7 @@ def con_9_eps_declining_3yr(d: CompanyData):
 
 
 def con_10_low_roce(d: CompanyData):
+    """Low roce."""
     latest = d.latest
     roce = latest.get("return_on_capital_employed_pct") if latest is not None else None
     if roce is None or pd.isna(roce) or roce >= 10:
@@ -404,6 +427,7 @@ def con_11_net_debt_ebitda(d: CompanyData):
 
 
 def con_12_low_revenue_cagr(d: CompanyData):
+    """Low revenue cagr."""
     latest = d.latest
     rev = latest.get("revenue_cagr_5yr") if latest is not None else None
     if rev is None or pd.isna(rev) or rev >= 5:
@@ -490,6 +514,7 @@ def fallback_statement(company_id: str, pct: pd.DataFrame, latest: pd.DataFrame,
 
 
 def load_company_data(conn: sqlite3.Connection) -> dict:
+    """Load company data."""
     ratios_raw = pd.read_sql("SELECT * FROM financial_ratios", conn)
     # "Latest-complete" convention (see build_fallback_percentiles above,
     # peer.py / dashboard/utils/db.py, and tearsheet.py): CompanyData.latest
@@ -532,6 +557,7 @@ def generate_for_company(d: CompanyData, rules: List[Callable], rule_offset: int
 
 
 def run_all(conn: sqlite3.Connection):
+    """Run all."""
     company_data = load_company_data(conn)
     ratios = pd.read_sql("SELECT * FROM financial_ratios", conn)
     pct, latest = build_fallback_percentiles(ratios)
@@ -578,6 +604,7 @@ def run_all(conn: sqlite3.Connection):
 
 
 def main():
+    """Main."""
     conn = sqlite3.connect(DB_PATH)
     try:
         out_df, fallback_df = run_all(conn)

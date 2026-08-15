@@ -53,6 +53,7 @@ def _violation(rows: List[dict], rule_id, severity, table, company_id, year, fie
 
 
 def run_all_rules(conn: sqlite3.Connection) -> List[dict]:
+    """Run all rules."""
     violations: List[dict] = []
 
     companies = pd.read_sql("SELECT * FROM companies", conn)
@@ -205,6 +206,7 @@ def run_all_rules(conn: sqlite3.Connection) -> List[dict]:
 
 
 def write_validation_csv(violations: List[dict]) -> Path:
+    """Write validation csv."""
     path = OUTPUT_DIR / "validation_failures.csv"
     cols = ["rule_id", "severity", "table", "company_id", "year", "field", "issue", "raw_value"]
     if violations:
@@ -217,6 +219,7 @@ def write_validation_csv(violations: List[dict]) -> Path:
 
 
 def main():
+    """Main."""
     logger.info("=== Running 16 Data Quality Rules against %s ===", DB_PATH)
     conn = sqlite3.connect(DB_PATH)
     conn.execute("PRAGMA foreign_keys = ON")

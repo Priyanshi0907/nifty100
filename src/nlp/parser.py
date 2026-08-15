@@ -253,6 +253,7 @@ def cross_validate(conn: sqlite3.Connection, parsed_df: pd.DataFrame, divergence
 
 
 def main():
+    """Main."""
     conn = sqlite3.connect(DB_PATH)
     try:
         parsed_df, failures_df = parse_analysis_table(conn)

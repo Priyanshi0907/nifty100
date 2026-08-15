@@ -49,6 +49,7 @@ CORE_FR_COLUMNS = ["net_profit_margin_pct"]
 
 
 def build_snapshot(conn: sqlite3.Connection) -> pd.DataFrame:
+    """Build snapshot."""
     companies = pd.read_sql("SELECT * FROM companies", conn)
     sectors = pd.read_sql("SELECT company_id, broad_sector, sub_sector FROM sectors", conn)
     fr = pd.read_sql("SELECT * FROM financial_ratios", conn)
@@ -74,6 +75,7 @@ def build_snapshot(conn: sqlite3.Connection) -> pd.DataFrame:
 
 
 def load_snapshot() -> pd.DataFrame:
+    """Load snapshot."""
     conn = sqlite3.connect(DB_PATH)
     try:
         return build_snapshot(conn)

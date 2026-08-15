@@ -1,0 +1,19 @@
+# ruff.toml
+# Sprint 6, Day 44 — code quality pass.
+#
+# B008 ("function call in argument default") is bugbear's generic
+# mutable-default-argument guard. It does not know about FastAPI's
+# Depends()/Query() dependency-injection pattern, where a call in the
+# argument default is not just safe but the documented, idiomatic way
+# to declare a route dependency (see https://fastapi.tiangolo.com/tutorial/dependencies/).
+# Rewriting every route handler around this would make the API router
+# code less idiomatic, not more correct, so it's ignored specifically
+# for src/api rather than project-wide.
+
+line-length = 115
+
+[lint]
+select = ["E", "F", "I", "B", "SIM", "RUF"]
+
+[lint.per-file-ignores]
+"src/api/routers/*.py" = ["B008"]

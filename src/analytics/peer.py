@@ -77,6 +77,7 @@ def _percent_rank(series: pd.Series) -> pd.Series:
 
 
 def compute_peer_percentiles(conn: sqlite3.Connection) -> pd.DataFrame:
+    """Compute peer percentiles."""
     peer_groups = pd.read_sql("SELECT * FROM peer_groups", conn)
     fr = pd.read_sql("SELECT * FROM financial_ratios", conn)
 
@@ -110,6 +111,7 @@ def compute_peer_percentiles(conn: sqlite3.Connection) -> pd.DataFrame:
 
 
 def write_to_sqlite(conn: sqlite3.Connection, df: pd.DataFrame):
+    """Write to sqlite."""
     conn.executescript(PEER_PERCENTILES_SCHEMA)
     conn.execute("DELETE FROM peer_percentiles")
     df.to_sql("peer_percentiles", conn, if_exists="append", index=False)
@@ -132,6 +134,7 @@ def get_company_peer_percentiles(conn: sqlite3.Connection, company_id: str):
 
 
 def main():
+    """Main."""
     conn = sqlite3.connect(DB_PATH)
     try:
         df = compute_peer_percentiles(conn)

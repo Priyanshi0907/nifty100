@@ -31,6 +31,7 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def check_preset_counts(results: dict, config: dict) -> list:
+    """Check preset counts."""
     lines = ["--- 1. Preset company-count check (target: 5-50) ---"]
     all_pass = True
     for key, df in results.items():
@@ -47,6 +48,7 @@ def check_preset_counts(results: dict, config: dict) -> list:
 
 
 def check_quality_compounder_top5(results: dict) -> list:
+    """Check quality compounder top5."""
     lines = ["", "--- 2. Quality Compounder top-5 manual verification (ROE>15%, D/E<1) ---"]
     df = results["quality_compounder"].head(5)
     for _, row in df.iterrows():
@@ -64,6 +66,7 @@ def check_quality_compounder_top5(results: dict) -> list:
 
 
 def check_peer_ranking_monotonic(conn: sqlite3.Connection, group_name: str) -> list:
+    """Check peer ranking monotonic."""
     lines = ["", f"--- 3. Peer ranking spot-check: {group_name} (highest ROE = highest percentile) ---"]
     df = pd.read_sql(
         "SELECT company_id, value, percentile_rank FROM peer_percentiles "
@@ -85,6 +88,7 @@ def check_peer_ranking_monotonic(conn: sqlite3.Connection, group_name: str) -> l
 
 
 def main():
+    """Main."""
     config = load_config()
     results = run_all_presets()
     conn = sqlite3.connect(DB_PATH)

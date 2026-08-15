@@ -59,11 +59,11 @@ def _apply_glass_theme(fig: go.Figure, title: str = "", height: int = 400) -> go
     )
     fig.update_xaxes(
         showgrid=True, gridcolor=GRID_COLOR, zeroline=False,
-        tickfont=dict(color="#94a3b8"), titlefont=dict(color="#cbd5e1")
+        tickfont=dict(color="#94a3b8"), title_font=dict(color="#cbd5e1")
     )
     fig.update_yaxes(
         showgrid=True, gridcolor=GRID_COLOR, zeroline=False,
-        tickfont=dict(color="#94a3b8"), titlefont=dict(color="#cbd5e1")
+        tickfont=dict(color="#94a3b8"), title_font=dict(color="#cbd5e1")
     )
     return fig
 
@@ -191,6 +191,7 @@ def sector_bubble_chart(df: pd.DataFrame) -> go.Figure:
 
 
 def sector_median_kpi_bar_chart(df: pd.DataFrame, metric_col: str, metric_label: str) -> go.Figure:
+    """Sector median kpi bar chart."""
     fig = go.Figure(data=[go.Bar(
         x=df["broad_sector"], y=df[metric_col],
         marker=dict(color=df[metric_col], colorscale="Viridis", showscale=False),

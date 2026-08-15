@@ -59,6 +59,7 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def load_inputs(conn: sqlite3.Connection):
+    """Load inputs."""
     ratios = pd.read_sql(
         "SELECT company_id, year, cfo_quality_score, cfo_quality_label, capex_intensity_pct, "
         "capex_intensity_label, free_cash_flow_cr, fcf_conversion_pct FROM financial_ratios", conn
@@ -144,6 +145,7 @@ def latest_real_pattern(capital_alloc: pd.DataFrame) -> pd.Series:
 
 
 def build_cashflow_intelligence(conn: sqlite3.Connection) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Build cashflow intelligence."""
     ratios, cashflow, balancesheet, profitandloss, sectors, companies, capital_alloc = load_inputs(conn)
 
     verify_capital_allocation_coverage(capital_alloc, companies)
@@ -232,6 +234,7 @@ def write_pattern_changes(capital_alloc: pd.DataFrame) -> pd.DataFrame:
 
 
 def main():
+    """Main."""
     conn = sqlite3.connect(DB_PATH)
     try:
         df, alerts = build_cashflow_intelligence(conn)

@@ -75,6 +75,7 @@ def get_ratios(ticker: str, year: str | None = None) -> pd.DataFrame:
 
 @st.cache_data(ttl=600)
 def get_pl(ticker: str) -> pd.DataFrame:
+    """Get pl."""
     conn = _connect()
     try:
         df = pd.read_sql(
@@ -87,6 +88,7 @@ def get_pl(ticker: str) -> pd.DataFrame:
 
 @st.cache_data(ttl=600)
 def get_bs(ticker: str) -> pd.DataFrame:
+    """Get bs."""
     conn = _connect()
     try:
         df = pd.read_sql(
@@ -99,6 +101,7 @@ def get_bs(ticker: str) -> pd.DataFrame:
 
 @st.cache_data(ttl=600)
 def get_cf(ticker: str) -> pd.DataFrame:
+    """Get cf."""
     conn = _connect()
     try:
         df = pd.read_sql(
@@ -111,6 +114,7 @@ def get_cf(ticker: str) -> pd.DataFrame:
 
 @st.cache_data(ttl=600)
 def get_sectors() -> pd.DataFrame:
+    """Get sectors."""
     conn = _connect()
     try:
         df = pd.read_sql("SELECT * FROM sectors ORDER BY broad_sector, company_id", conn)
@@ -187,6 +191,7 @@ def get_valuation(ticker: str) -> pd.DataFrame:
 
 @st.cache_data(ttl=600)
 def get_pros_cons(ticker: str) -> pd.DataFrame:
+    """Get pros cons."""
     path = PROJECT_ROOT / "output" / "pros_cons_generated.csv"
     if path.exists():
         df = pd.read_csv(path)
@@ -212,6 +217,7 @@ def get_pros_cons(ticker: str) -> pd.DataFrame:
 
 @st.cache_data(ttl=600)
 def get_documents(ticker: str) -> pd.DataFrame:
+    """Get documents."""
     conn = _connect()
     try:
         df = pd.read_sql(

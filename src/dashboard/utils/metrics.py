@@ -64,6 +64,7 @@ def compute_home_summary(year=None) -> dict:
 
 
 def sector_breakdown() -> pd.DataFrame:
+    """Sector breakdown."""
     conn = sqlite3.connect(DB_PATH)
     try:
         df = pd.read_sql(
@@ -76,6 +77,7 @@ def sector_breakdown() -> pd.DataFrame:
 
 
 def top5_by_composite_score() -> pd.DataFrame:
+    """Top5 by composite score."""
     conn = sqlite3.connect(DB_PATH)
     try:
         fr = pd.read_sql("SELECT * FROM financial_ratios", conn)

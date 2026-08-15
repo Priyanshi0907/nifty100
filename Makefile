@@ -1,7 +1,7 @@
 # Nifty 100 Financial Intelligence Platform — Makefile
 # Sprint 1, Day 01 deliverable.
 
-.PHONY: load ratios test report nlp cashflow-intel tearsheets sector-reports portfolio dashboard valuation api clean
+.PHONY: load ratios test report nlp cashflow-intel tearsheets sector-reports portfolio dashboard valuation api clustering clean
 
 # Run the ETL: loads all 12 source files into nifty100.db, then runs
 # the 16 DQ rules and writes output/validation_failures.csv.
@@ -31,6 +31,8 @@ screener:
 # Run the full pytest suite with an HTML report.
 test:
 	python3 -m pytest tests/ --tb=short --html=output/pytest_report.html --self-contained-html -v
+	@mkdir -p reports
+	@cp output/pytest_report.html reports/pytest_report.html
 
 # Sprint 5, Day 29-30 — NLP: parses analysis.xlsx text fields and
 # auto-generates pros/cons for all 92 companies. Requires `make ratios`.
@@ -75,9 +77,19 @@ valuation:
 dashboard:
 	streamlit run src/dashboard/app.py
 
-# Sprint 6 — FastAPI server (placeholder).
+# Sprint 6 — FastAPI server. Runs in the foreground on localhost:8000
+# until you stop it (Ctrl+C). Requires `make load`, `make ratios`,
+# `make screener`, and `make valuation` to have been run first (the
+# API reads their output tables, it doesn't compute them). /docs
+# serves interactive OpenAPI documentation.
 api:
-	@echo "REST API is a Sprint 6 deliverable (src/api/main.py) — not yet built."
+	cd src/api && uvicorn main:app --host 0.0.0.0 --port 8000
+
+# Sprint 6, Day 36-37 — KMeans clustering (5 archetypes), elbow plot,
+# correlation heatmap, outlier report, portfolio percentile stats.
+# Requires `make ratios` first.
+clustering:
+	cd src/analytics && python3 clustering.py
 
 # Remove Python cache and test artifacts (does NOT touch the database).
 clean:

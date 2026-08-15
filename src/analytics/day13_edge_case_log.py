@@ -71,6 +71,7 @@ def _categorise(metric: str, source_val: float, engine_val: float, diff: float) 
 
 
 def run(conn: sqlite3.Connection) -> pd.DataFrame:
+    """Run."""
     companies = pd.read_sql("SELECT id, company_name, roce_percentage, roe_percentage FROM companies", conn)
     sectors = pd.read_sql("SELECT company_id, broad_sector FROM sectors", conn)
     fr_all = pd.read_sql(
@@ -117,6 +118,7 @@ def run(conn: sqlite3.Connection) -> pd.DataFrame:
 
 
 def write_log(merged, roce_anomalies, roe_anomalies, fin_flagged) -> Path:
+    """Write log."""
     path = OUTPUT_DIR / "ratio_edge_cases.log"
     lines = []
     lines.append("=" * 78)
@@ -173,6 +175,7 @@ def write_log(merged, roce_anomalies, roe_anomalies, fin_flagged) -> Path:
 
 
 def main():
+    """Main."""
     conn = sqlite3.connect(DB_PATH)
     try:
         merged, roce_anomalies, roe_anomalies, fin_flagged = run(conn)
